@@ -29,13 +29,12 @@ function getLiquid(e) {
       window.alert(`The ${containerName} is empty!!!`);
     }
 
-    hand.element.textContent = hand.liquid;
+    hand.element.textContent = hand.liquid ?? "Nothing";
   } else {
     window.alert(
       `"You're still holding ${hand.liquid} !!!,drop it on a container first!"`,
     );
   }
-  console.log("hand.liquid", hand.liquid);
 
   return hand.liquid;
 }
@@ -45,7 +44,9 @@ function dropLiquid(e) {
   const containerName = e.currentTarget.id;
 
   if (classList.contains("coffee") || classList.contains("tea")) {
-    window.alert(`The ${containerName}'s already full`);
+    window.alert(
+      `The ${containerName}'s already full, it's holding ${classList[1]} right now!`,
+    );
   } else {
     classList.toggle(hand.liquid);
 
@@ -55,26 +56,8 @@ function dropLiquid(e) {
   hand.element.textContent = hand.liquid ?? "Nothing";
 }
 
-cup.element.addEventListener("click", (e) => {
-  if (!hand.liquid) {
-    getLiquid(e);
-  } else {
-    dropLiquid(e);
-  }
-});
-
-glass.element.addEventListener("click", (e) => {
-  if (!hand.liquid) {
-    getLiquid(e);
-  } else {
-    dropLiquid(e);
-  }
-});
-
-bucket.element.addEventListener("click", (e) => {
-  if (!hand.liquid) {
-    getLiquid(e);
-  } else {
-    dropLiquid(e);
-  }
-});
+for (const c of [cup, glass, bucket]) {
+  c.element.addEventListener("click", (e) => {
+    hand.liquid ? dropLiquid(e) : getLiquid(e);
+  });
+}

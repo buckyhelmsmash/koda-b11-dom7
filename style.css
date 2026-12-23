@@ -31,7 +31,7 @@ main {
     height: 100%;
 }
 
-.glass {
+.container {
     width: 10rem;
     height: 10rem;
     cursor: pointer;
