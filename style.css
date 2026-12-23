@@ -1,0 +1,46 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --dark: #443742;
+    --wood: #846c5b;
+    --bronze: #cea07e;
+    --peach: #edd9a3;
+    --cream: #e2e8c0;
+}
+
+body {
+    margin-inline: auto;
+    background-color: var(--cream);
+    min-height: 100vh;
+    min-width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    height: 100%;
+}
+
+.glass {
+    width: 10rem;
+    height: 10rem;
+    cursor: pointer;
+}
+
+.coffee {
+    background-color: var(--dark);
+}
+
+.tea {
+    background-color: var(--wood);
+}
