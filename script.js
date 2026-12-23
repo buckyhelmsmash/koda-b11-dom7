@@ -17,6 +17,7 @@ const hand = {
 
 function getLiquid(e) {
   const classList = e.currentTarget.classList;
+  const containerName = e.currentTarget.id;
   if (!hand.liquid) {
     if (classList.contains("coffee")) {
       hand.liquid = "coffee";
@@ -25,13 +26,13 @@ function getLiquid(e) {
       hand.liquid = "tea";
       classList.toggle("tea", false);
     } else {
-      window.alert("The container is empty!!!");
+      window.alert(`The ${containerName} is empty!!!`);
     }
 
     hand.element.textContent = hand.liquid;
   } else {
     window.alert(
-      "You're still holding a liquid !!!,drop it in a container first!",
+      `"You're still holding ${hand.liquid} !!!,drop it on a container first!"`,
     );
   }
   console.log("hand.liquid", hand.liquid);
@@ -41,9 +42,10 @@ function getLiquid(e) {
 
 function dropLiquid(e) {
   const classList = e.currentTarget.classList;
+  const containerName = e.currentTarget.id;
 
   if (classList.contains("coffee") || classList.contains("tea")) {
-    window.alert("The container's already full");
+    window.alert(`The ${containerName}'s already full`);
   } else {
     classList.toggle(hand.liquid);
 
